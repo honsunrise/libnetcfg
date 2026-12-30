@@ -1,0 +1,18 @@
+{
+  "name": "nsh-netcfg-inspector-example",
+  "id": "dev.nsh.netcfg.example.inspector",
+  "version": "1.0.0",
+  "build": 1,
+  "capabilities": {
+    "windows": true,
+    "application": true,
+    "network": {
+      "hosts": ["localhost", "127.0.0.1"]
+    }
+  },
+  "dependencies": {
+    "nsh-netcfg": {
+      "path": "../.."
+    }
+  }
+}

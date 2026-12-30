@@ -1,0 +1,84 @@
+[workspace]
+members = [".", "crates/nsh-netcfg"]
+resolver = "3"
+
+[package]
+name = "libnetcfg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Pure-Rust cross-platform system proxy management, PAC rule engine, host network stack inspection, and active TLS/TCP/DNS/HTTP diagnostics"
+homepage = "https://github.com/honsunrise/libnetcfg"
+repository = "https://github.com/honsunrise/libnetcfg"
+keywords = ["network", "proxy", "pac", "tls", "diagnostics"]
+categories = ["network-programming", "os"]
+readme = "README.md"
+exclude = [
+  "crates/*",
+  ".github/*",
+  "devenv.*",
+  ".clippy.toml",
+  ".rustfmt.toml",
+  ".taplo.toml",
+  "rust-toolchain.toml",
+]
+
+[features]
+default = []
+nsh = ["dep:nsh-core"]
+
+[dependencies]
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+rustls = { version = "0.23", default-features = false, features = [
+  "ring",
+  "std",
+  "tls12",
+] }
+rustls-native-certs = "0.8"
+rustls-pki-types = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = [
+  "io-util",
+  "net",
+  "rt",
+  "rt-multi-thread",
+  "time",
+] }
+tokio-rustls = { version = "0.26", default-features = false, features = [
+  "ring",
+  "tls12",
+] }
+url = "2"
+webpki-roots = "0.26"
+x509-parser = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinInet",
+  "Win32_Networking_WinSock",
+  "Win32_System_Registry",
+] }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = [
+  "crypto",
+  "ring",
+] }
+tempfile = "3"
+tokio = { version = "1", features = [
+  "io-util",
+  "macros",
+  "net",
+  "rt-multi-thread",
+  "time",
+] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"

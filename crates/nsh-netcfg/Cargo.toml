@@ -1,0 +1,64 @@
+[package]
+name = "nsh-netcfg"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+description = "Cross-platform network configuration, system proxy management, PAC rule evaluation, host stack inspection, and active network diagnostics for Native Shell"
+homepage = "https://github.com/honsunrise/libnetcfg"
+repository = "https://github.com/honsunrise/libnetcfg"
+keywords = ["nsh", "nshm", "network", "proxy", "diagnostics"]
+categories = ["network-programming", "os"]
+readme = "../../README.md"
+include = [
+  "/src/**",
+  "/tests/**",
+  "/examples/**",
+  "/LICENSE-APACHE",
+  "/Cargo.toml",
+  "/nsh.json",
+]
+
+[features]
+default = ["nsh"]
+nsh = ["dep:nsh-core", "libnetcfg/nsh"]
+
+[dependencies]
+libnetcfg = { path = "../..", version = "=0.1.0", default-features = false }
+nsh-core = { version = "0.11.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = [
+  "crypto",
+  "ring",
+] }
+rustls = { version = "0.23", default-features = false, features = [
+  "ring",
+  "std",
+  "tls12",
+] }
+rustls-pki-types = "1"
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = [
+  "io-util",
+  "macros",
+  "net",
+  "rt-multi-thread",
+  "time",
+] }
+tokio-rustls = { version = "0.26", default-features = false, features = [
+  "ring",
+  "tls12",
+] }
+
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
+nsh-core = { version = "0.11.1", features = ["declarations"] }
+nsh-engine = { version = "0.11.1", default-features = false }
+nsh-testing = { version = "0.11.1", features = ["bundle"] }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
