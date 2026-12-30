@@ -4,12 +4,11 @@ resolver = "3"
 
 [package]
 name = "libnetcfg"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Pure-Rust cross-platform system proxy management, PAC rule engine, host network stack inspection, and active TLS/TCP/DNS/HTTP diagnostics"
-homepage = "https://github.com/honsunrise/libnetcfg"
 repository = "https://github.com/honsunrise/libnetcfg"
 keywords = ["network", "proxy", "pac", "tls", "diagnostics"]
 categories = ["network-programming", "os"]
@@ -29,7 +28,7 @@ default = []
 nsh = ["dep:nsh-core"]
 
 [dependencies]
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 rustls = { version = "0.23", default-features = false, features = [
   "ring",
   "std",

@@ -7,7 +7,7 @@ Repository: <https://github.com/honsunrise/libnetcfg>
 ## Workspace Layout
 
 - Root crate (`libnetcfg`): pure-Rust library (`default = []` has zero `nsh-core` dependency; optional `nsh` feature derives `JsObject` and `PropEnum`).
-- `crates/nsh-netcfg` (`nsh-netcfg`): Native Shell module wrapper (`#![forbid(unsafe_code)]`, `crates/nsh-netcfg/nsh.json` targeting `^0.11.1`) exporting `NetCfg` under `"nsh-netcfg"` with NSH capability sandbox enforcement.
+- `crates/nsh-netcfg` (`nsh-netcfg`): Native Shell module wrapper (`#![forbid(unsafe_code)]`, `crates/nsh-netcfg/nsh.json` targeting `^0.12.0`) exporting `NetCfg` under `"nsh-netcfg"` with NSH capability sandbox enforcement.
 - `crates/nsh-netcfg/examples/net-inspector`: responsive multi-tab Network Control Center example application (`Overview`, `System Proxy`, `PAC Rules`, `Stack & Sockets`, `Diagnostics`) verified via headless E2E testing.
 
 ## Features

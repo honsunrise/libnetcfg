@@ -1,11 +1,10 @@
 [package]
 name = "nsh-netcfg"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.101"
 license = "Apache-2.0"
 description = "Cross-platform network configuration, system proxy management, PAC rule evaluation, host stack inspection, and active network diagnostics for Native Shell"
-homepage = "https://github.com/honsunrise/libnetcfg"
 repository = "https://github.com/honsunrise/libnetcfg"
 keywords = ["nsh", "nshm", "network", "proxy", "diagnostics"]
 categories = ["network-programming", "os"]
@@ -24,8 +23,8 @@ default = ["nsh"]
 nsh = ["dep:nsh-core", "libnetcfg/nsh"]
 
 [dependencies]
-libnetcfg = { path = "../..", version = "=0.1.0", default-features = false }
-nsh-core = { version = "0.11.1", default-features = false, optional = true }
+libnetcfg = { path = "../..", version = "=0.1.1", default-features = false }
+nsh-core = { version = "0.12.0", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
@@ -54,9 +53,9 @@ tokio-rustls = { version = "0.26", default-features = false, features = [
 ] }
 
 [target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dev-dependencies]
-nsh-core = { version = "0.11.1", features = ["declarations"] }
-nsh-engine = { version = "0.11.1", default-features = false }
-nsh-testing = { version = "0.11.1", features = ["bundle"] }
+nsh-core = { version = "0.12.0", features = ["declarations"] }
+nsh-engine = { version = "0.12.0", default-features = false }
+nsh-testing = { version = "0.12.0", features = ["bundle"] }
 
 [lints.rust]
 missing_docs = "deny"
